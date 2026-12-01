@@ -439,4 +439,99 @@ class BinaryTreeTest {
         assertEquals(expected, actual);
     }
 
+    //Testing base case given by teacher
+    @Test
+    void traverseVectorsLowToHigh() {
+        int low = 35;
+        int high = 75;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>(List.of(50, 60, 70));
+        assertEquals(expected, actual);
+    }
+
+    //Testing case in which left side has the mine value in it.
+    @Test
+    void traverseVectorsLowToHighTest2() {
+        int low = 35;
+        int high = 75;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95, 35);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>(List.of(35, 50, 60, 70));
+        assertEquals(expected, actual);
+    }
+
+    //Testing case in which the binary tree is empty
+    @Test
+    void traverseVectorsLowToHighTest3() {
+        int low = 35;
+        int high = 75;
+        BinaryTree bt = new BinaryTree();
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>();
+        assertEquals(expected, actual);
+    }
+
+    //Testing case in the min and max value are outside the range of the list
+    @Test
+    void traverseVectorsLowToHighTest4() {
+        int low = 350;
+        int high = 750;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95, 35);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>();
+        assertEquals(expected, actual);
+    }
+
+    //Testing case in which it needs to print the whole list
+    @Test
+    void traverseVectorsLowToHighTest5() {
+        int low = 0;
+        int high = 750;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95, 35);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>(List.of(10,15,25,30,35,50,60,70,80,90,95));
+        assertEquals(expected, actual);
+    }
+
+    //Testing case for only left side of tree
+    @Test
+    void traverseVectorsLowToHighTest6() {
+        int low = 0;
+        int high = 40;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95, 35);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>(List.of(10,15,25,30,35));
+        assertEquals(expected, actual);
+    }
+
+    //Testing case for only right side of tree
+    @Test
+    void traverseVectorsLowToHighTest7() {
+        int low = 55;
+        int high = 100;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95, 35);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>(List.of(60,70,80,90,95));
+        assertEquals(expected, actual);
+    }
+
+    //Testing case you get a couple deep on right and most on left
+    @Test
+    void traverseVectorsLowToHighTest8() {
+        int low = 20;
+        int high = 60;
+        BinaryTree bt = treeOf(50, 25, 80, 10, 30, 60, 90, 15, 70, 95, 35, 55);
+
+        ArrayList<Integer> actual = bt.traverseVectorsLowToHigh(low, high);
+        ArrayList<Integer> expected = new ArrayList<>(List.of(25,30,35,50,55,60));
+        assertEquals(expected, actual);
+    }
 }
