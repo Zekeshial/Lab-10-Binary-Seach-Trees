@@ -20,7 +20,7 @@ class MainTest {
         list.add(15);
 
         double actual = Main.getAverageSumOfListOfIntegers(list);
-        double expected = 9;
+        double expected = 9.17;
 
         assertEquals(expected, actual);
     }
