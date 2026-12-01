@@ -63,44 +63,95 @@ public class Main {
     }
 
     public static void main() {
+
         //Creating objects to be used in the code
         Scanner scanner = new Scanner(System.in);
+        int userInputOne;
 
+        do {
+            System.out.println("Enter a digit to proceed with selected options.");
+            System.out.println("Quit: 0,\n" +
+                    "Test average nodes you need to traverse on random list of numbers based on selected range of digits and total number of digits: 1,\n" +
+                    "Test tree Traversal on a random list of numbers based on selected range of digits and total number of digits and a min and max value of your choosing: 2");
+            userInputOne = scanner.nextInt();
+            switch (userInputOne) {
+                //Used for ending the code
+                case 0:
+                    break;
 
-        System.out.println("Welcome to the Binary Search Tree info tester?\n" +
-                "In this code you will be promoted to give a number for the max value a range of random number that can be generated and a size of how many numbers to generate. \n" +
-                "An example for the first prompt is 100 would give you a range of 0-100 for random numbers to generate.\n" +
-                "An example for the second prompt is 1000 would generate 1000 numbers.\n" +
-                "It will then add them into a Binary Search Tree and tell you what the height of the tree is.\n" +
-                "It will then repeat this process 10 times for the selected values and give you an average height.\n" +
-                "It will then tell you how many nodes it would take to find a value assuming they were put into a sequential array list\n" +
-                "and you tried to find each number by looking through the whole list.");
+                //Testing the average nodes you need to traverse on random list of numbers based on selected range of digits and total number of digits
+                case 1:
+                    System.out.println("Welcome to the Binary Search Tree info tester?\n" +
+                            "In this code you will be promoted to give a number for the max value a range of random number that can be generated and a size of how many numbers to generate. \n" +
+                            "An example for the first prompt is 100 would give you a range of 0-100 for random numbers to generate.\n" +
+                            "An example for the second prompt is 1000 would generate 1000 numbers.\n" +
+                            "It will then add them into a Binary Search Tree and tell you what the height of the tree is.\n" +
+                            "It will then repeat this process 10 times for the selected values and give you an average height.\n" +
+                            "It will then tell you how many nodes it would take to find a value assuming they were put into a sequential array list\n" +
+                            "and you tried to find each number by looking through the whole list.");
 
-        System.out.println("Give me a number for the largest number that can be generated:");
+                    System.out.println("Give me a number for the largest number that can be generated:");
 
-        int userInputOne = scanner.nextInt();
+                    int range = scanner.nextInt();
 
-        System.out.println("Give me a number for how many numbers you wish to generate: ");
-        int size = scanner.nextInt();
+                    System.out.println("Give me a number for how many numbers you wish to generate: ");
+                    int size = scanner.nextInt();
 
-        int numOfTimesToRun = 10;
-        ArrayList<Integer> listOfHeights = new ArrayList<>(numOfTimesToRun);
-        ArrayList<Double> listOfAverageNodeTraversals = new ArrayList<>(numOfTimesToRun);
-        for (int i = 0; i < numOfTimesToRun; i++) {
-            BinaryTree bt = new BinaryTree();
-            ArrayList<Integer> listOfRandomInteger = generateRandomList(size, userInputOne);
-            for(int j: listOfRandomInteger) {
-                bt.insert(j);
+                    int numOfTimesToRun = 10;
+                    ArrayList<Integer> listOfHeights = new ArrayList<>(numOfTimesToRun);
+                    ArrayList<Double> listOfAverageNodeTraversals = new ArrayList<>(numOfTimesToRun);
+                    for (int i = 0; i < numOfTimesToRun; i++) {
+                        BinaryTree bt = new BinaryTree();
+                        ArrayList<Integer> listOfRandomInteger = generateRandomList(size, range);
+                        for(int j: listOfRandomInteger) {
+                            bt.insert(j);
+                        }
+                        double averageNodeTraversals = bt.findAverageNodeTraversal(listOfRandomInteger);
+                        System.out.println("Average Node traversal on Tree " + i + ":" + averageNodeTraversals);
+                        System.out.println("Height of tree " + i + ":" + bt.heightIterative());
+                        listOfHeights.add(bt.heightIterative());
+                        listOfAverageNodeTraversals.add(averageNodeTraversals);
+                    }
+                    System.out.println("Your average height: " + getAverageSumOfListOfIntegers(listOfHeights));
+                    System.out.println("Your average time to find a node in a sequential list of your size: " + getAverageNumOfNodesToCrossForEachNode(size));
+                    System.out.println("Your average time to find a node a binary search tree of your selected size: " + getAverageSumOfListOfDouble(listOfAverageNodeTraversals));
+
+                    //Testing tree Traversal on a random list based on your size and list of integers
+                case 2:
+                    System.out.println("Welcome to the random tree traversal section of the program.\n" +
+                            "In this code you will be promoted to give a number for the max value a range of random number that can be generated and a size of how many numbers to generate. \n" +
+                            "An example for the first prompt is 100 would give you a range of 0-100 for random numbers to generate.\n" +
+                            "An example for the second prompt is 1000 would generate 1000 numbers.\n" +
+                            "You will then be asked to provide a min and max value to run the traversal to find out if those values exist in your binary tree or not.\n" +
+                            "Finally the numbers that exist in your tree will be printed out.");
+
+                    System.out.println("Give me a number for the largest number that can be generated:");
+
+                    int range2 = scanner.nextInt();
+
+                    System.out.println("Give me a number for how many numbers you wish to generate: ");
+                    int size2 = scanner.nextInt();
+
+                    ArrayList<Integer> listOfRandomInteger = generateRandomList(size2, range2);
+                    BinaryTree bt = new BinaryTree();
+                    for(int j: listOfRandomInteger) {
+                        bt.insert(j);
+                    }
+
+                    System.out.println("Give me a min value you wish to search over the BST.");
+                    int low = scanner.nextInt();
+                    System.out.println("Give me a max value you wish to search over the BST.");
+                    int high = scanner.nextInt();
+
+                    ArrayList<Integer> result = bt.traverseVectorsLowToHigh(low, high);
+                    System.out.println("The resulting numbers found in your randomly generated BST are: " + result.toString()+"\n");
+
             }
-            double averageNodeTraversals = bt.findAverageNodeTraversal(listOfRandomInteger);
-            System.out.println("Average Node traversal on Tree " + i + ":" + averageNodeTraversals);
-            System.out.println("Height of tree " + i + ":" + bt.heightIterative());
-            listOfHeights.add(bt.heightIterative());
-            listOfAverageNodeTraversals.add(averageNodeTraversals);
-        }
-        System.out.println("Your average height: " + getAverageSumOfListOfIntegers(listOfHeights));
-        System.out.println("Your average time to find a node in a sequential list of your size: " + getAverageNumOfNodesToCrossForEachNode(size));
-        System.out.println("Your average time to find a node a binary search tree of your selected size: " + getAverageSumOfListOfDouble(listOfAverageNodeTraversals));
+        } while (userInputOne != 0);
+
+
+
+
 
 
 
