@@ -80,7 +80,7 @@ public class Main {
 
     /**
      * Finds the time to take to find a value in a tree map as a double rounded to the 10th decimal place.
-     * @param map The tree map to seach
+     * @param map The tree map you wish to search
      * @param valueToFind the value you wish to find
      * @return the time it took to find that value as a double rounded to the 10th decimal place.
      */
