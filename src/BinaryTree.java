@@ -325,5 +325,24 @@ public class BinaryTree {
         return listToReturn;
     }
 
+    /**
+     * Returns the time it took to find a value in the BST as a double
+     * @param v The value you wish to find the BST
+     * @return the Time it took in MS as a double rounded to the 10th decimal place
+     */
+    public double findTimeTest(Integer v) {
+        // Start measuring execution time
+        long startTime = System.nanoTime();
+
+        find(v);
+
+        // Stop measuring execution time
+        long endTime = System.nanoTime();
+
+        // Calculate the execution time in milliseconds
+
+        return BigDecimal.valueOf((double) (endTime-startTime)/1000000).setScale(10, RoundingMode.HALF_UP).stripTrailingZeros().doubleValue();
+    }
+
 
 }
